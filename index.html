@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>卫浴场景 100 组效果展示台 · 商品替换 &amp; 材质替换</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23fff' opacity='.85'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff' opacity='.65'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Studio Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>卫浴场景效果展示台</h1>
+          <span class="brand-sub">100 组测试集 · 商品替换 &amp; 材质替换</span>
+        </div>
+      </div>
+      <nav class="domain-tabs" id="domainTabs" aria-label="业务线切换">
+        <button class="domain-tab active" data-domain="product">商品替换 <span class="tab-cnt">50</span></button>
+        <button class="domain-tab" data-domain="material">材质替换 <span class="tab-cnt">50</span></button>
+        <button class="domain-tab" data-domain="all">全部 <span class="tab-cnt">100</span></button>
+      </nav>
+    </div>
+
+    <div class="topbar-center" id="kpiBar" aria-label="各模型通过率概览"></div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnTheme" title="切换暗室/浅色画廊模式">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="themeLabel">暗室看图</span>
+      </button>
+      <button class="icon-btn icon-only" id="btnHelp" title="查看操作说明与四档评估规则" aria-label="查看操作说明与四档评估规则">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workbench -->
+  <main class="workbench" id="workbench">
+    <!-- Left Column: Filters & Sample List -->
+    <aside class="sidebar-left">
+      <div class="filter-panel" id="filterPanel">
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="search" placeholder="搜 P01 / M06 或关键词" autocomplete="off" />
+          </div>
+          <button class="filter-collapse-btn" id="btnToggleFilters" title="收起或展开筛选条件">筛选 ▾</button>
+        </div>
+
+        <div class="filter-body" id="filterBody">
+          <div class="filter-row-inline">
+            <div class="cselect" id="statusDropdown" data-cselect="status"></div>
+            <div class="cselect" id="opDropdown" data-cselect="op"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label">
+              <span>品类 / 场景</span>
+            </div>
+            <div class="chip-row" id="catFilterRow"></div>
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <span id="filteredCount">显示 50 / 50 组</span>
+          <button class="link-btn" id="btnResetFilters">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="sample-list" id="sampleList" role="listbox" aria-label="样本列表"></div>
+
+      <div class="pager-bar">
+        <button class="pager-btn" id="btnPrev" title="上一组 (↑ / ←)">‹ 上一组</button>
+        <span class="pager-pos" id="pagerPos">1 / 50</span>
+        <button class="pager-btn" id="btnNext" title="下一组 (↓ / →)">下一组 ›</button>
+      </div>
+    </aside>
+
+    <!-- Center Column: Main Visual Comparison Stage -->
+    <section class="stage-center">
+      <div class="stage-toolbar">
+        <div class="toolbar-left">
+          <div class="mode-switch" role="tablist" aria-label="看图模式">
+            <button class="mode-btn active" data-mode="grid" id="btnModeGrid" title="多图同步看图 (C)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              多图
+            </button>
+            <button class="mode-btn" data-mode="slider" id="btnModeSlider" title="滑杆细节对比 (C)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 9 5 12 8 15"/><polyline points="16 9 19 12 16 15"/></svg>
+              滑杆
+            </button>
+          </div>
+          <div class="toolbar-divider" id="toolbarDivider"></div>
+          <div class="model-toggles" id="modelToggles"></div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="zoom-controls" aria-label="同步缩放控制">
+            <button class="zoom-btn" id="btnZoomOut" title="缩小 (-)">−</button>
+            <span class="zoom-readout" id="zoomReadout">100%</span>
+            <button class="zoom-btn" id="btnZoomIn" title="放大 (+)">+</button>
+            <button class="zoom-reset-btn" id="btnZoomReset" title="重置缩放与位置 (0)">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Mode Viewport -->
+      <div class="stage-body" id="stageGridWrap">
+        <div class="compare-grid" id="compareGrid"></div>
+        <div class="stage-hint">
+          <span>滚轮同步放大所有视图</span>
+          <span class="sep">·</span>
+          <span>按住拖拽同步平移细节</span>
+          <span class="sep">·</span>
+          <span>点击任意结果图进入滑杆对比</span>
+          <span class="sep">·</span>
+          <span>双击切换 2.4× 局部放大</span>
+        </div>
+      </div>
+
+      <!-- Slider Mode Viewport -->
+      <div class="stage-body hidden" id="stageSliderWrap">
+        <div class="slider-subbar">
+          <div class="slider-pickers">
+            <div class="picker-item">
+              <span class="picker-tag left-tag">左</span>
+              <div class="cselect cselect-slider" id="sliderLeftDropdown" data-cselect="sliderLeft"></div>
+            </div>
+            <span class="vs-badge">VS</span>
+            <div class="picker-item">
+              <span class="picker-tag right-tag">右</span>
+              <div class="cselect cselect-slider" id="sliderRightDropdown" data-cselect="sliderRight"></div>
+            </div>
+          </div>
+          <div class="slider-quick-models" id="sliderQuickModels"></div>
+        </div>
+
+        <div class="slider-canvas-shell" id="sliderShell">
+          <div class="slider-stage" id="sliderStage">
+            <div class="slider-layer slider-layer-right" id="sliderLayerRight">
+              <img id="sliderImgRight" alt="右侧对比图" draggable="false" decoding="async" />
+            </div>
+            <div class="slider-layer slider-layer-left" id="sliderLayerLeft">
+              <img id="sliderImgLeft" alt="左侧对比图" draggable="false" decoding="async" />
+            </div>
+            <div class="slider-divider" id="sliderDivider" style="left: 50%;">
+              <div class="slider-line"></div>
+              <div class="slider-handle" id="sliderHandle" title="左右拖动滑杆对比细节">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+              </div>
+            </div>
+            <div class="slider-badge slider-badge-left" id="sliderLabelLeft"></div>
+            <div class="slider-badge slider-badge-right" id="sliderLabelRight"></div>
+          </div>
+        </div>
+
+        <div class="slider-verdict-bar" id="sliderVerdictBar"></div>
+
+        <div class="stage-hint">
+          <span>拖动中线滑杆对比局部差异</span>
+          <span class="sep">·</span>
+          <span>滚轮同步放大两侧图像</span>
+          <span class="sep">·</span>
+          <span>空白处按住拖拽平移</span>
+          <span class="sep">·</span>
+          <span>按 Esc 返回多图网格</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Sample Summary & Enlarged Input Images -->
+    <aside class="sidebar-right" id="inspectorPanel">
+      <div class="inspector-scroll" id="inspectorContent"></div>
+    </aside>
+  </main>
+
+  <!-- High-Res Reference / Single Image Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="高清原图预览">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <div class="lightbox-title" id="lightboxTitle">图片预览</div>
+        <div class="lightbox-tools">
+          <span class="zoom-readout" id="lbZoomReadout">100%</span>
+          <button class="zoom-reset-btn" id="lbResetBtn">重置</button>
+          <button class="lb-close-btn" id="lbCloseBtn" title="关闭 (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-viewport" id="lbViewport">
+        <img id="lbImg" alt="原图预览" draggable="false" decoding="async" />
+      </div>
+      <div class="lightbox-foot">滚轮放大查看纹理细节 · 拖拽平移 · 点击遮罩或按 Esc 关闭</div>
+    </div>
+  </div>
+
+  <!-- Help / Shortcuts Modal -->
+  <div class="lightbox hidden" id="helpModal" role="dialog" aria-modal="true" aria-label="操作说明与四档评估规则">
+    <div class="lightbox-backdrop" id="helpBackdrop"></div>
+    <div class="help-card">
+      <div class="lightbox-head">
+        <div class="lightbox-title">操作说明与四档评估口径</div>
+        <button class="lb-close-btn" id="helpCloseBtn">✕</button>
+      </div>
+      <div class="help-body">
+        <h3>看图快捷键</h3>
+        <div class="shortcut-grid">
+          <div><kbd>↑</kbd> / <kbd>↓</kbd></div><div>切换上一组 / 下一组样本</div>
+          <div><kbd>滚轮</kbd></div><div>所有视图以鼠标位置为中心同步缩放（100%–600%）</div>
+          <div><kbd>左键拖拽</kbd></div><div>同步平移全部放大图像</div>
+          <div><kbd>点击结果图</kbd></div><div>直接进入「原场景 vs 该模型」滑杆细节对比</div>
+          <div><kbd>C</kbd></div><div>在「多图同步看图」与「滑杆细节对比」间切换</div>
+          <div><kbd>0</kbd> / <kbd>双击</kbd></div><div>重置缩放 / 快速 2.4× 放大切换</div>
+          <div><kbd>Esc</kbd></div><div>关闭原图灯箱或返回多图网格</div>
+        </div>
+        <h3>卫浴商品替换四档规则（可用 + 基本可用 = 通过）</h3>
+        <ul class="rules-list">
+          <li><strong>可用</strong>：替换/新增位置与品数准确，款式、比例、满宽贴墙、分体盆柜开口及镜型轮廓高度还原，未串改周边物品，光影透视自然。</li>
+          <li><strong>基本可用</strong>：主体替换到位、整体可交付，仅存在轻微局部瑕疵（如门框边缘略生硬、花洒略大、灯带略贴边但不影响整体观感）。</li>
+          <li><strong>基本不可用</strong>：存在明显款式、比例或局部误换问题（如圆弧下柜变直角、大透视发挤畸变、截断镜误换镜、被裁切门框替换走样、抽屉分格错误）。</li>
+          <li><strong>不可用</strong>：核心目标未替换或严重破坏原空间结构（如单面空墙凭空多造侧墙、单排下柜错生成双排、大面积穿帮或严重违和）。</li>
+        </ul>
+        <h3>卫浴材质替换四档规则（可用 + 基本可用 = 通过）</h3>
+        <ul class="rules-list">
+          <li><strong>可用</strong>：目标区域颜色、光泽与纹理按参考图完整重建，门缝、拉手、镜面及周边异材保护到位，光影贴合自然。</li>
+          <li><strong>基本可用</strong>：目标材质与色感替换到位、整体可交付，仅存轻微纹理方向、色深偏差或边缘极轻微瑕疵。</li>
+          <li><strong>基本不可用</strong>：换材不彻底或局部串改（如仅换色未换纹理、局部区域漏换、相近色周边柜体被轻微连带改色）。</li>
+          <li><strong>不可用</strong>：目标未生效或破坏原结构（如无框玻璃边缘凭空补出实体黑框、未标注独立柜体大面积串改、贴图明显失真）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
