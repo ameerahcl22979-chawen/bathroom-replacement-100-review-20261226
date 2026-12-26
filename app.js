@@ -616,7 +616,7 @@
         const isModel = c.key !== "scene";
         const gradeBadgeHtml = c.grade
           ? `<span class="grade-pill ${gradeClass(c.grade)}">${escapeHtml(c.grade)}</span>`
-          : "";
+          : (n === 3 || n === 5 ? `<span class="card-sub-meta">带标签底图 · 同步缩放对照</span>` : "");
         return `
           <article class="img-card ${c.role === "online" ? "is-online" : ""}">
             <div class="card-head">
@@ -626,7 +626,7 @@
               </div>
               <div class="card-actions">
                 ${gradeBadgeHtml}
-                ${isModel ? `<button class="card-slider-btn" data-open-slider="${c.key}" title="进入原图 vs 该模型滑杆对比">${n >= 3 ? "滑杆" : "滑杆对比"}</button>` : ""}
+                ${isModel ? `<button class="card-slider-btn" data-open-slider="${c.key}" title="进入原图 vs 该模型滑杆对比">滑杆对比</button>` : ""}
               </div>
             </div>
             <div class="img-viewport" data-vp-key="${c.key}">

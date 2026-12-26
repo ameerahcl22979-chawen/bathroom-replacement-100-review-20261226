@@ -994,18 +994,64 @@ button, input {
 
 .compare-grid.cols-3 .card-head,
 .compare-grid.cols-5 .card-head {
-  padding: 6px 8px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 7px 10px;
   gap: 5px;
+  min-height: 62px;
+}
+
+.compare-grid.cols-3 .card-title-wrap,
+.compare-grid.cols-5 .card-title-wrap {
+  justify-content: space-between;
+  width: 100%;
 }
 
 .compare-grid.cols-3 .card-title,
 .compare-grid.cols-5 .card-title {
-  font-size: 12px;
+  font-size: 12.5px;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .compare-grid.cols-3 .card-actions,
 .compare-grid.cols-5 .card-actions {
-  gap: 4px;
+  width: 100%;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.card-sub-meta {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1320px) {
+  .compare-grid.cols-2 .card-head,
+  .compare-grid.cols-4 .card-head {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 7px 10px;
+    gap: 5px;
+    min-height: 62px;
+  }
+  .compare-grid.cols-2 .card-title-wrap,
+  .compare-grid.cols-4 .card-title-wrap {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .compare-grid.cols-2 .card-actions,
+  .compare-grid.cols-4 .card-actions {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 22px;
+  }
 }
 
 .img-card {
